@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf8ec">
+<title>Sushma THE CEO's Birthday Countdown</title>
+<style>
+  :root{
+    --bg:#fdf8ec;
+    --ink:#3b2a14;
+    --muted:#8a7757;
+    --sun:#f2b705;
+    --sun-dark:#b88600;
+    --line:#eadfbf;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:calc(env(safe-area-inset-top) + 36px) 24px calc(env(safe-area-inset-bottom) + 32px);
+  }
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+
+  .portrait{position:relative;width:min(52vw,200px);aspect-ratio:1;margin:0 auto 26px}
+  .portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--sun);background:var(--line)}
+  .portrait svg{position:absolute;right:-14px;bottom:-8px;width:60px;height:60px}
+
+  h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;
+    font-size:clamp(38px,11vw,54px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+  .role{font-size:13px;font-weight:700;letter-spacing:.34em;text-indent:.34em;color:var(--sun-dark)}
+  .subdate{margin:14px 0 34px;font-size:14px;color:var(--muted)}
+
+  .days{font-family:Georgia,"Iowan Old Style",serif;font-weight:700;font-size:clamp(84px,26vw,120px);line-height:1}
+  .days-label{margin-top:6px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .bar{width:48px;height:4px;background:var(--sun);border-radius:2px;margin:22px auto}
+  .caption{font-size:clamp(17px,4.6vw,20px);font-weight:600;margin:0 auto 30px;max-width:320px;line-height:1.4}
+
+  .same{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .split{display:flex;gap:10px;justify-content:center}
+  .cell{min-width:84px;padding:12px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .cell .n{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  .cell .l{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .footer{margin-top:34px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Counting down to</div>
+
+  <div class="portrait">
+    <img src="sushma.jpg" alt="Sushma as a little girl">
+    <svg viewBox="-30 -30 60 60" aria-hidden="true">
+      <g fill="#f2b705">
+        <ellipse cx="0" cy="-18" rx="6" ry="11"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(30)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(210)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(300)"/>
+        <ellipse cx="0" cy="-18" rx="6" ry="11" transform="rotate(330)"/>
+      </g>
+      <circle r="11" fill="#5b3a1a"/>
+    </svg>
+  </div>
+
+  <h1>Sushma</h1>
+  <div class="role">THE CEO</div>
+  <div class="subdate">Birthday &middot; Falgun 24 &middot; Monday, March 8, 2027</div>
+
+  <div class="days" id="daysNum">--</div>
+  <div class="days-label" id="daysLabel">days to go</div>
+  <div class="bar"></div>
+
+  <p class="caption" id="caption">
+    <span id="daysWord">--</span> <span id="daysUnit">days</span> to go for Sushma THE CEO's birthday!
+  </p>
+
+  <div class="same" id="same">That's the same as</div>
+  <div class="split" id="split">
+    <div class="cell"><div class="n" id="hh">0</div><div class="l">Hours</div></div>
+    <div class="cell"><div class="n" id="mm">00</div><div class="l">Mins</div></div>
+    <div class="cell"><div class="n" id="ss">00</div><div class="l">Secs</div></div>
+  </div>
+
+  <div class="footer">Add to Home Screen to keep the countdown handy 🌻</div>
+</div>
+
+<script>
+  // Birthday: Falgun 24 = March 8, 2027 (month starts at 0, so 2 = March)
+  var target = new Date(2027, 2, 8, 0, 0, 0);
+
+  var $ = function(id){ return document.getElementById(id); };
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function commas(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function tick(){
+    var now = new Date();
+    var diff = target.getTime() - now.getTime();
+
+    if (diff <= 0){
+      $('daysNum').textContent = '🌻';
+      $('daysLabel').textContent = "It's here";
+      $('caption').textContent = "Happy Birthday Sushma THE CEO! 🎂";
+      $('same').style.display = 'none';
+      $('split').style.display = 'none';
+      return;
+    }
+
+    // days = calendar days from today to the birthday
+    var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target.getTime() - todayMid.getTime()) / 86400000);
+
+    // the same time left, converted into total hours : minutes : seconds
+    var total = Math.floor(diff / 1000);
+    var hours = Math.floor(total / 3600);
+    var mins = Math.floor((total % 3600) / 60);
+    var secs = total % 60;
+
+    $('daysNum').textContent = days;
+    $('daysWord').textContent = days;
+    $('daysUnit').textContent = days === 1 ? 'day' : 'days';
+    $('daysLabel').textContent = days === 1 ? 'day to go' : 'days to go';
+    $('hh').textContent = commas(hours);
+    $('mm').textContent = pad(mins);
+    $('ss').textContent = pad(secs);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
